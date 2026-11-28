@@ -3,9 +3,9 @@ import {
   createExpressMiddleware,
   type CreateExpressContextOptions,
 } from "@trpc/server/adapters/express";
-import { appRouter } from "../server/routers";
-import { publicPlatformScript } from "../server/_core/publicConfig";
-import type { TrpcContext } from "../server/_core/context";
+import { appRouter } from "./routers";
+import { publicPlatformScript } from "./_core/publicConfig";
+import type { TrpcContext } from "./_core/context";
 
 // Yanifer uses its own shared passcode session, not Manus OAuth identity.
 const createCoupleContext = ({ req, res }: CreateExpressContextOptions): TrpcContext => ({
@@ -41,7 +41,10 @@ app.get("/api/platform/config.js", (_req, res) =>
 );
 app.use(
   "/api/trpc",
-  createExpressMiddleware({ router: appRouter, createContext: createCoupleContext }),
+  createExpressMiddleware({
+    router: appRouter,
+    createContext: createCoupleContext,
+  }),
 );
 
 export default app;

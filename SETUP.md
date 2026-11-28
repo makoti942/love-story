@@ -17,6 +17,6 @@ Persistent storage requires a MySQL `DATABASE_URL` that the deployed backend can
 Install with `pnpm install`, provide a MySQL `DATABASE_URL`, then run `pnpm db:migrate` and `pnpm dev`. The app sends `noindex, nofollow, noarchive` metadata. Search engine directives are a request to crawlers, not an access-control mechanism; the server-side passcode check protects application data.
 
 ## Deploying on Vercel
-Import this GitHub repository into Vercel and deploy `main`. `vercel.json` builds the Vite frontend and rewrites `/api/*` requests through the explicit `api/index.ts` serverless function. The browser still calls the usual `/api/trpc/...` URLs.
+Import this GitHub repository into Vercel and deploy `main`. `vercel.json` builds the Vite frontend and bundles the API's internal TypeScript modules into the single `api/index.js` ESM function; rewrites send `/api/*` requests through it. The browser still calls the usual `/api/trpc/...` URLs.
 
 Configure `DATABASE_URL` in the Vercel Production environment for durable shared data and photo uploads. Set `VITE_ANNIVERSARY_DATE` if you want a date other than the fallback. Redeploy after changing Vercel environment variables. Keep the repository private because the passcode and session-signing key are intentionally in the source as requested.
