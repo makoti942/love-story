@@ -3,7 +3,7 @@
 ## Private passcode and session
 Set `COUPLE_PASSCODE` as a protected project/server secret (not a browser variable). Set `SESSION_SECRET` to a long random value (at least 32 random bytes); if unset the app uses the platform's server-only `MANUS_JWT_SECRET` for signing. The shared passcode is verified on the server, never sent to the client except in the unlock request, and the session cookie is HttpOnly, Secure, SameSite=None, and expires after 30 days. Use **Lock now** to revoke the browser cookie. The passcode gate is for the couple's shared use; anyone you give the passcode to can enter.
 
-The initial gate needs `COUPLE_PASSCODE` set in the project's protected secrets before it will unlock. Never put it in `VITE_*`, source code, or a committed `.env` file.
+The default source fallback for both `SESSION_SECRET` and `COUPLE_PASSCODE` is `YANIFER2007`; protected server environment values override these defaults. Because the GitHub repository is public until you make it private, the fallback is visible in its source history. Never put secrets in `VITE_*` variables.
 
 ## Anniversary date
 Set `VITE_ANNIVERSARY_DATE` to the relationship start date in `YYYY-MM-DD` format. The current display fallback is `2024-06-15`; customize it in the project's public frontend environment configuration. This date is not a credential.
